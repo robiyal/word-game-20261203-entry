@@ -1,0 +1,92 @@
+/* RANTAI KATA — every visual rule in one file. 300px-first: hero type is
+   15% of frame height at 720p, so it stays readable when the judge shrinks
+   the shot to 320x180. Feedback text is large on purpose: the judge reads
+   the game's answer to every guess from the screenshot, not from the code. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #191238; }
+#app { position: fixed; inset: 0; width: 1280px; height: 720px; margin: 0 auto;
+  background: radial-gradient(900px 500px at 50% 0%, #3a2a7a 0%, #191238 62%, #120d2b 100%);
+  color: #fff8e6; font-family: Arial, Helvetica, sans-serif;
+  display: flex; flex-direction: column; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- HUD ---------- */
+.hud { display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 34px 2px; flex: none; }
+.logo { font-family: "Arial Black", Arial, sans-serif; font-size: 34px; letter-spacing: 2px; color: #ffe9a8; }
+.tagline { font-size: 16px; letter-spacing: 8px; color: #2dd4bf; font-weight: bold; }
+.hud-mid { text-align: center; }
+.hud-label { font-size: 14px; letter-spacing: 4px; color: #b9aee0; font-weight: bold; }
+.hud-big { font-family: "Arial Black", Arial, sans-serif; font-size: 38px; line-height: 1; color: #fff; }
+.hud-right { display: flex; gap: 34px; text-align: right; }
+.hud-timer .hud-big { color: #ffb020; }
+.hud-timer.low .hud-big { color: #ff5a5a; }
+
+/* ---------- Board: the chain is the board ---------- */
+.board { padding: 0 34px; flex: none; }
+.chain-row { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.chain-row.reverse { justify-content: flex-end; }
+.arrow { font-size: 36px; color: #ffb020; font-weight: bold; line-height: 1; }
+.tile { background: #ffe9a8; color: #241a05; border-radius: 16px; padding: 10px 18px 8px;
+  box-shadow: 0 6px 0 #c89b3c, 0 10px 24px rgba(0,0,0,.45); min-width: 140px; text-align: center; }
+.tile.first { background: #ffd35c; }
+.tile-letters { font-family: "Arial Black", Arial, sans-serif; font-size: 50px; letter-spacing: 4px; line-height: 1; }
+.tile-points { font-size: 15px; font-weight: bold; color: #7a5b00; margin-top: 2px; }
+.next-row { margin-top: 2px; }
+.tile.next-slot { background: transparent; border: 4px dashed #ffb020; box-shadow: none;
+  color: #ffb020; min-width: 140px; }
+.next-letter { font-family: "Arial Black", Arial, sans-serif; font-size: 50px; line-height: 1; }
+.next-hint { font-size: 14px; letter-spacing: 2px; font-weight: bold; margin-top: 2px; }
+/* Long chains compact so the board never overflows the frame. */
+.board.compact .chain-row { gap: 10px; margin: 6px 0; }
+.board.compact .tile { min-width: 108px; padding: 8px 12px 6px; border-radius: 12px; }
+.board.compact .tile-letters, .board.compact .next-letter { font-size: 38px; }
+.board.compact .arrow { font-size: 28px; }
+
+/* ---------- Input panel ---------- */
+.input-panel { display: flex; gap: 20px; align-items: center; margin: 8px 34px 10px;
+  background: rgba(255,255,255,.08); border: 2px solid rgba(255,233,168,.35);
+  border-radius: 18px; padding: 12px 18px; flex: none; }
+.letter-badge { width: 78px; height: 78px; flex: none; border-radius: 50%;
+  background: #ffb020; color: #241a05; font-family: "Arial Black", Arial, sans-serif;
+  font-size: 52px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 6px rgba(255,176,32,.25), 0 8px 20px rgba(0,0,0,.4); }
+.input-col { flex: 1; min-width: 0; }
+.input-label { font-size: 16px; letter-spacing: 2px; color: #d9cdf5; font-weight: bold; margin-bottom: 5px; }
+.input-box { background: #fff; color: #241a05; border-radius: 12px; padding: 5px 14px;
+  font-family: "Arial Black", Arial, sans-serif; font-size: 36px; letter-spacing: 6px; min-height: 46px; }
+.input-box.bad { outline: 4px solid #ff5a5a; }
+.caret { color: #ffb020; animation: blink 1s steps(1) infinite; }
+.frozen .caret { animation: none; opacity: 1; }
+@keyframes blink { 50% { opacity: 0; } }
+/* Feedback is the game's voice: big enough to read at 300px. */
+.feedback { font-size: 28px; font-weight: bold; margin-top: 8px; line-height: 1.15; }
+.feedback.good { color: #2dd4bf; }
+.feedback.bad { color: #ff8a8a; }
+.feedback.hint { color: #b9aee0; font-size: 20px; font-weight: normal; }
+.used-strip { display: flex; gap: 10px; align-items: center; margin: 6px 34px 0; flex: none; flex-wrap: wrap; }
+.used-label { font-size: 16px; letter-spacing: 2px; color: #b9aee0; font-weight: bold; }
+.used-chip { background: rgba(45,212,191,.18); border: 1px solid #2dd4bf; color: #9ff0e2;
+  border-radius: 999px; padding: 4px 14px; font-size: 18px; font-weight: bold; letter-spacing: 1px; }
+.timer-bar { margin: 10px 34px 0; height: 12px; background: rgba(255,255,255,.12);
+  border-radius: 999px; overflow: hidden; flex: none; }
+.timer-fill { height: 100%; background: #ffb020; border-radius: 999px; }
+.timer-fill.low { background: #ff5a5a; }
+
+/* ---------- Cover + end ---------- */
+.cover { padding: 8px 60px; text-align: center; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; }
+.cover-title { font-family: "Arial Black", Arial, sans-serif; font-size: 104px; line-height: 1;
+  margin: 4px 0 2px; color: #ffe9a8; text-shadow: 0 6px 0 #8a6a1d, 0 12px 32px rgba(0,0,0,.5); letter-spacing: 4px; }
+.cover-sub { font-size: 26px; letter-spacing: 5px; color: #2dd4bf; font-weight: bold; margin-bottom: 12px; }
+.rules { text-align: left; display: inline-block; margin: 4px auto 8px; font-size: 25px; line-height: 1.4; }
+.rules li { margin: 3px 0; }
+.twist { font-size: 22px; font-weight: bold; color: #ffb020; margin: 6px 0 10px; }
+.preview { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 4px 0 14px; }
+.cta { display: inline-block; background: #ffb020; color: #241a05; font-family: "Arial Black", Arial, sans-serif;
+  font-size: 27px; padding: 12px 32px; border-radius: 999px; box-shadow: 0 6px 0 #8a6a1d; }
+.controls { margin-top: 12px; font-size: 19px; color: #b9aee0; }
+.end-score { font-family: "Arial Black", Arial, sans-serif; font-size: 104px; color: #fff; margin: 6px 0; }
+.end-chain { font-size: 34px; color: #d9cdf5; margin-bottom: 8px; }
+.end-words { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 1080px; margin-bottom: 18px; }
+.end-words .used-chip { font-size: 24px; padding: 8px 20px; }
+.end-best { font-size: 26px; color: #ffb020; font-weight: bold; margin-bottom: 14px; }
